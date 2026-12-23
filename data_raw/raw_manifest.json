@@ -1,0 +1,359 @@
+{
+  "air_pax_2019": {
+    "bytes": 58121,
+    "file": "wb_air_pax_2019.json",
+    "retrieved_at": "2026-12-22T17:45:53Z",
+    "sha256": "93fb6bfeb5ccdc71a776db2da51e833e48c0f2fc4db2b75efb1b95b9646f4083",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IS.AIR.PSGR?format=json&per_page=320&date=2019"
+  },
+  "chess_com_leaderboards": {
+    "bytes": 289888,
+    "file": "chess_com_leaderboards.json",
+    "retrieved_at": "2026-12-22T17:46:41Z",
+    "sha256": "ed2091173558a3446756d2030addf5675339c277bd63e9e02611f2c2bfef67cc",
+    "url": "https://api.chess.com/pub/leaderboards"
+  },
+  "container_ports_2022": {
+    "bytes": 63755,
+    "file": "wb_container_ports_2022.json",
+    "retrieved_at": "2026-12-22T17:45:38Z",
+    "sha256": "58404ec154f6e9a307defdc496f4fa7bfc0d00e3998d3db0f5056b18a0500053",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IS.SHP.GOOD.TU?format=json&per_page=320&date=2022"
+  },
+  "football_intl": {
+    "bytes": 3776581,
+    "file": "football_intl_results.csv",
+    "retrieved_at": "2026-12-22T17:46:39Z",
+    "sha256": "c1773d3e75629ceaa8215f09173f00a9053c04ecfb6bd1beb0b76080b1528dfb",
+    "url": "https://raw.githubusercontent.com/martj42/international_results/master/results.csv"
+  },
+  "gdp_1970": {
+    "bytes": 55545,
+    "file": "wb_gdp_1970.json",
+    "retrieved_at": "2026-12-22T17:44:35Z",
+    "sha256": "09821df927330f9d06ce9d6c1848b796d7d76e8cad2a47620d2ab1930dedbf0f",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=320&date=1970"
+  },
+  "gdp_1995": {
+    "bytes": 56307,
+    "file": "wb_gdp_1995.json",
+    "retrieved_at": "2026-12-22T17:44:48Z",
+    "sha256": "376efa3c12485261ddba27c6c431e9525b1be3e326c5972f404261aa8950b24a",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=320&date=1995"
+  },
+  "gdp_2024": {
+    "bytes": 56337,
+    "file": "wb_gdp_2024.json",
+    "retrieved_at": "2026-12-22T17:44:58Z",
+    "sha256": "cc47a38b2878932de25cf7ab0dd268050a5deaf3b99727771b3aadae8f62eb3f",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&per_page=320&date=2024"
+  },
+  "gdppc_2024": {
+    "bytes": 59331,
+    "file": "wb_gdppc_2024.json",
+    "retrieved_at": "2026-12-22T17:45:07Z",
+    "sha256": "016ea2ae07336d7187723fd5cbe99377d0ac2d3dfdcaf697be3535e1eceee4c7",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.PCAP.CD?format=json&per_page=320&date=2024"
+  },
+  "geonames_cities15000": {
+    "bytes": 3373041,
+    "file": "cities15000.zip",
+    "retrieved_at": "2026-12-23T00:20:17Z",
+    "sha256": "82ba11b41fefdc7e77f79fe1704388fdacf63138779d0f42acda5fddcae1eb5b",
+    "url": "https://download.geonames.org/export/dump/cities15000.zip"
+  },
+  "geonames_world_cities": {
+    "bytes": 1587311,
+    "file": "world_cities.csv",
+    "retrieved_at": "2026-12-22T17:46:39Z",
+    "sha256": "3ee3128754b94d48d76aa0e8f276807da11c460af58d1f335dfb84470f05b911",
+    "url": "https://raw.githubusercontent.com/datasets/world-cities/master/data/world-cities.csv"
+  },
+  "gini_2021": {
+    "bytes": 64838,
+    "file": "wb_gini_2021.json",
+    "retrieved_at": "2026-12-22T17:46:36Z",
+    "sha256": "ae1fc84088b645f4dadc5f1f6e3f413702f760461bd376e1cde6b8ddd11d78de",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SI.POV.GINI?format=json&per_page=320&date=2018:2023"
+  },
+  "gutenberg_moby_dick": {
+    "bytes": 1234646,
+    "file": "moby_dick.txt",
+    "retrieved_at": "2026-12-22T17:46:52Z",
+    "sha256": "f12eb530502755ef2b8f535e2ecef3e95802eab584e60ac7992ccf856256fdbe",
+    "url": "https://www.gutenberg.org/files/2701/2701-0.txt"
+  },
+  "ibge_brazil_2022_mun": {
+    "bytes": 689306,
+    "file": "ibge_brazil_2022_mun.json",
+    "retrieved_at": "2026-12-23T00:20:18Z",
+    "sha256": "de1bdc3d46ce384c2ab6751b51daccdd4e6f1017112c91e5f60789dbd4180547",
+    "url": "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/2022/variaveis/93?localidades=N6[all]"
+  },
+  "journal_articles_2020": {
+    "bytes": 60579,
+    "file": "wb_journal_articles_2020.json",
+    "retrieved_at": "2026-12-22T17:45:29Z",
+    "sha256": "3783d2421a096d5e8ec252f92b744ce3487c4b9f6c865b14f49958ce9b86e139",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IP.JRN.ARTC.SC?format=json&per_page=320&date=2020"
+  },
+  "land_agri_2022": {
+    "bytes": 56546,
+    "file": "wb_land_agri_2022.json",
+    "retrieved_at": "2026-12-22T17:43:48Z",
+    "sha256": "b9700d507aff9a15a5b436bf3e958a2c2fc8c5c305fa72f27aa746f22cdf6604",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.AGRI.K2?format=json&per_page=320&date=2022"
+  },
+  "land_forest_2022": {
+    "bytes": 54987,
+    "file": "wb_land_forest_2022.json",
+    "retrieved_at": "2026-12-22T17:44:03Z",
+    "sha256": "83f88a454b963bf4a7594b6987e314e7969d84ab72392e99f62e0b75b27100ef",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.FRST.K2?format=json&per_page=320&date=2022"
+  },
+  "land_total_2022": {
+    "bytes": 54330,
+    "file": "wb_land_total_2022.json",
+    "retrieved_at": "2026-12-22T17:43:27Z",
+    "sha256": "ee2322cd5e5aae538fa1bc08d31cc0ef406ff88d21152b6ee81aa2b307d7a8a5",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=320&date=2022"
+  },
+  "mlb_batting": {
+    "bytes": 6803050,
+    "file": "mlb_batting.csv",
+    "retrieved_at": "2026-12-22T17:46:41Z",
+    "sha256": "6628e132e5e77cd558545bd8773ac415c00eae1831d6a3fbacd58cf4dd94bd31",
+    "url": "https://raw.githubusercontent.com/cbwinslow/baseballdatabank/master/core/Batting.csv"
+  },
+  "nasa_jpl_fireballs": {
+    "bytes": 76456,
+    "file": "nasa_fireballs.json",
+    "retrieved_at": "2026-12-22T17:46:46Z",
+    "sha256": "6bfc721f21c85e2f4ac09afa9902d8eb623ce2fa7df1173ef3c3a3545a541c5a",
+    "url": "https://ssd-api.jpl.nasa.gov/fireball.api"
+  },
+  "olympics_athlete_events": {
+    "bytes": 41229571,
+    "file": "olympics_athlete_events.csv",
+    "retrieved_at": "2026-12-22T17:46:40Z",
+    "sha256": "675c6e6bb445107614c85ed6b886a66ff094cdaeb58443da14b9e9cd98fc56bd",
+    "url": "https://raw.githubusercontent.com/rgriff23/Olympic_history/master/data/athlete_events.csv"
+  },
+  "openalex_country_pubs": {
+    "bytes": 19971,
+    "file": "openalex_country_pubs.json",
+    "retrieved_at": "2026-12-22T17:46:52Z",
+    "sha256": "79d4bc3e10751afb00bfb06ae43d70df37fa1441f4109d4d0a0f60b291e8a423",
+    "url": "https://api.openalex.org/works?filter=publication_year:2020-2025&group_by=authorships.countries"
+  },
+  "openalex_cs": {
+    "bytes": 45511,
+    "file": "openalex_cs.json",
+    "retrieved_at": "2026-12-22T17:46:51Z",
+    "sha256": "65b36686e7da920d6e393fcc1c53b9c9cf99934da3e150d8c91b268383716933",
+    "url": "https://api.openalex.org/works?filter=concepts.id:C41008148,publication_year:2010-2020,cited_by_count:>5&sort=cited_by_count:desc&per-page=200&select=id,title,publication_year,cited_by_count,doi"
+  },
+  "openalex_economics": {
+    "bytes": 47544,
+    "file": "openalex_economics.json",
+    "retrieved_at": "2026-12-22T17:46:48Z",
+    "sha256": "5d95dd6dbd201e4e1dee1c9d01f5033ed0be4a8df73f0f02447313b302e07b1f",
+    "url": "https://api.openalex.org/works?filter=concepts.id:C162324750,publication_year:2010-2020,cited_by_count:>5&sort=cited_by_count:desc&per-page=200&select=id,title,publication_year,cited_by_count,doi"
+  },
+  "openalex_medicine": {
+    "bytes": 51772,
+    "file": "openalex_medicine.json",
+    "retrieved_at": "2026-12-22T17:46:50Z",
+    "sha256": "e9602731597225c87f195591c77eb76443902e2f94a0268fe774efafa8100567",
+    "url": "https://api.openalex.org/works?filter=concepts.id:C71924100,publication_year:2010-2020,cited_by_count:>5&sort=cited_by_count:desc&per-page=200&select=id,title,publication_year,cited_by_count,doi"
+  },
+  "openalex_physics": {
+    "bytes": 46829,
+    "file": "openalex_physics.json",
+    "retrieved_at": "2026-12-22T17:46:47Z",
+    "sha256": "0b09a00be9b91a06c95ec15aa39d31a12015b4331a9e392119fd90debe17f020",
+    "url": "https://api.openalex.org/works?filter=concepts.id:C121332964,publication_year:2010-2020,cited_by_count:>5&sort=cited_by_count:desc&per-page=200&select=id,title,publication_year,cited_by_count,doi"
+  },
+  "openalex_uni_africa": {
+    "bytes": 209980,
+    "file": "openalex_uni_africa.json",
+    "retrieved_at": "2026-12-23T00:21:03Z",
+    "sha256": "51670850d1de9fedeed054858a12860edcdd8b508eb2fe74592cc9d75870a16e",
+    "url": "https://api.openalex.org/institutions?filter=country_code:DZ|AO|BJ|BW|BF|BI|CV|CM|CF|TD|KM|CG|CD|CI|DJ|EG|GQ|ER|SZ|ET|GA|GM|GH|GN|GW|KE|LS|LR|LY|MG|MW|ML|MR|MU|MA|MZ|NA|NE|NG|RW|ST|SN|SC|SL|SO|ZA|SS|SD|TZ|TG|TN|UG|ZM|ZW,type:education,cited_by_count:>500&sort=cited_by_count:desc&select=id,display_name,country_code,cited_by_count,works_count"
+  },
+  "openalex_uni_se_asia": {
+    "bytes": 443271,
+    "file": "openalex_uni_se_asia.json",
+    "retrieved_at": "2026-12-23T00:21:16Z",
+    "sha256": "aafc3e21379d2dd3b6f550fcb95bb4a114db3a9612199708fccab96fb09e04a1",
+    "url": "https://api.openalex.org/institutions?filter=country_code:BN|KH|ID|LA|MY|MM|PH|SG|TH|TL|VN,type:education,cited_by_count:>500&sort=cited_by_count:desc&select=id,display_name,country_code,cited_by_count,works_count"
+  },
+  "openalex_uni_south_america": {
+    "bytes": 196802,
+    "file": "openalex_uni_south_america.json",
+    "retrieved_at": "2026-12-23T00:21:07Z",
+    "sha256": "d227c56288f5834d9678ffcb0a0c461006ef3b6476d6ed03167c0313f886b0a5",
+    "url": "https://api.openalex.org/institutions?filter=country_code:AR|BO|BR|CL|CO|EC|GY|PY|PE|SR|UY|VE,type:education,cited_by_count:>500&sort=cited_by_count:desc&select=id,display_name,country_code,cited_by_count,works_count"
+  },
+  "openflights_airports": {
+    "bytes": 1127225,
+    "file": "openflights_airports.dat",
+    "retrieved_at": "2026-12-23T00:20:27Z",
+    "sha256": "9387cdb38df5bd664da823f8ccb69fdd9b33a1888f5b7cca09c34a3cd9ff59f9",
+    "url": "https://raw.githubusercontent.com/jpatokal/openflights/master/data/airports.dat"
+  },
+  "openflights_routes": {
+    "bytes": 2377148,
+    "file": "openflights_routes.dat",
+    "retrieved_at": "2026-12-23T00:20:27Z",
+    "sha256": "bd373706238134f619c624c606dccc74c05c2582a977c489c81de501735f2390",
+    "url": "https://raw.githubusercontent.com/jpatokal/openflights/master/data/routes.dat"
+  },
+  "owid_agri_land": {
+    "bytes": 497273,
+    "file": "owid_agri_land.csv",
+    "retrieved_at": "2026-12-22T17:46:37Z",
+    "sha256": "43980bbe6a49c380eff4b6d785610ea7472ada61b91d22a2b7f6b93190c72287",
+    "url": "https://ourworldindata.org/grapher/agricultural-land.csv"
+  },
+  "owid_co2": {
+    "bytes": 856579,
+    "file": "owid_co2.csv",
+    "retrieved_at": "2026-12-22T17:46:37Z",
+    "sha256": "14eaa272941c02599f0b682f44c8f325a9ae34f78113c1e389e0aa5341baad7d",
+    "url": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country.csv"
+  },
+  "owid_forest": {
+    "bytes": 243905,
+    "file": "owid_forest_km.csv",
+    "retrieved_at": "2026-12-22T17:46:38Z",
+    "sha256": "768242266e7c89b6ef5539798d32a5a3541ed001775cc3241c89c150a68f8ba6",
+    "url": "https://ourworldindata.org/grapher/forest-area-km.csv"
+  },
+  "owid_gini": {
+    "bytes": 89679,
+    "file": "owid_gini.csv",
+    "retrieved_at": "2026-12-22T17:46:38Z",
+    "sha256": "b74d50272e285cc84d32a440197306d0d2441c4fe3d26ede49abd264318a08b7",
+    "url": "https://ourworldindata.org/grapher/economic-inequality-gini-index.csv"
+  },
+  "owid_land": {
+    "bytes": 350377,
+    "file": "owid_land_km.csv",
+    "retrieved_at": "2026-12-22T17:46:37Z",
+    "sha256": "3a414a712940ed9d88a2b3e021ca7f8fa2fe74be7be8665156574eb36867ef8c",
+    "url": "https://ourworldindata.org/grapher/land-area-km.csv"
+  },
+  "patents_2022": {
+    "bytes": 55992,
+    "file": "wb_patents_2022.json",
+    "retrieved_at": "2026-12-22T17:45:20Z",
+    "sha256": "ae1119ae20fb37b2c9b117e62d3bfb8489cfc36a3416b981eda9b8fd30e22165",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/IP.PAT.RESD?format=json&per_page=320&date=2022"
+  },
+  "pop_1960": {
+    "bytes": 53464,
+    "file": "wb_pop_1960.json",
+    "retrieved_at": "2026-12-22T17:44:11Z",
+    "sha256": "70fb664d2f3a30b7acb05c89feec549634665597ce13b6816ebf59e9d5dd639c",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=320&date=1960"
+  },
+  "pop_1990": {
+    "bytes": 53550,
+    "file": "wb_pop_1990.json",
+    "retrieved_at": "2026-12-22T17:44:22Z",
+    "sha256": "56e503c3028750af2d53dce2e942648de448358427d1b4b001361a29d7c049d1",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=320&date=1990"
+  },
+  "pop_2024": {
+    "bytes": 53610,
+    "file": "wb_pop_2024.json",
+    "retrieved_at": "2026-12-22T17:44:23Z",
+    "sha256": "c058f5d90b2e2f9a49d0088a8fff9af4db91d56a0644c4577c0092964bfe97f6",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=320&date=2024"
+  },
+  "top10_income_share_2021": {
+    "bytes": 72838,
+    "file": "wb_top10_income_share_2021.json",
+    "retrieved_at": "2026-12-22T17:46:02Z",
+    "sha256": "f2f07005d669820cb735ede7378f77545cf11acdd68deddc8d90fb8952f3d89b",
+    "url": "https://api.worldbank.org/v2/country/all/indicator/SI.DST.10TH.10?format=json&per_page=320&date=2018:2023"
+  },
+  "us_cities_top1000": {
+    "bytes": 244212,
+    "file": "us_cities_top1000.json",
+    "retrieved_at": "2026-12-22T17:46:38Z",
+    "sha256": "5233c282dc4eab47d72be40a41f9c09552d7b7bfa158d4406b47c36015d85c21",
+    "url": "https://gist.githubusercontent.com/Miserlou/c5cd8364bf9b2420bb29/raw/2bf258763cdddd704f8ffd3ea9a3e81d25e2c6f6/cities.json"
+  },
+  "usgs_andes_m45": {
+    "bytes": 2430026,
+    "file": "usgs_andes_m45.json",
+    "retrieved_at": "2026-12-23T00:20:22Z",
+    "sha256": "df1ff7b5cf5083a34e331005a2ce9948b0c3654184a49ddb17a1d287242942ab",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2020-01-01&endtime=2026-12-20&minmagnitude=4.5&minlatitude=-56&maxlatitude=12&minlongitude=-82&maxlongitude=-64&limit=10000"
+  },
+  "usgs_ear_m40": {
+    "bytes": 1800652,
+    "file": "usgs_ear_m40.json",
+    "retrieved_at": "2026-12-23T00:20:24Z",
+    "sha256": "b2f22054597121cd9423fabb1e1f7f5127d1705aae7276a4c7b8b251233825c4",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2000-01-01&endtime=2026-12-20&minmagnitude=4.0&minlatitude=-26&maxlatitude=16&minlongitude=26&maxlongitude=46&limit=10000"
+  },
+  "usgs_earthquakes_m45": {
+    "bytes": 10711381,
+    "file": "usgs_earthquakes_2022_2026.json",
+    "retrieved_at": "2026-12-22T17:46:45Z",
+    "sha256": "20f8d2c7768a7816bf4a42324784eb1c839b6a3e7857d95cc193e9237b42ed3f",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2024-01-01&endtime=2026-12-20&minmagnitude=4.5&limit=15000"
+  },
+  "usgs_seasia_m45": {
+    "bytes": 7158726,
+    "file": "usgs_seasia_m45.json",
+    "retrieved_at": "2026-12-23T00:20:20Z",
+    "sha256": "150c58e501105eb6a34ff06907473c66e4a53ffa47cbb16d315cbb44fbb47568",
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2020-01-01&endtime=2026-12-20&minmagnitude=4.5&minlatitude=-12&maxlatitude=22&minlongitude=92&maxlongitude=142&limit=15000"
+  },
+  "wb_countries": {
+    "bytes": 113954,
+    "file": "wb_countries.json",
+    "retrieved_at": "2026-12-22T17:43:05Z",
+    "sha256": "a893ca234f5069745c6bdb14568fb7e75a7ba4c9182cf151edab297931a8da18",
+    "url": "https://api.worldbank.org/v2/country?format=json&per_page=350"
+  },
+  "wiki_billionaires": {
+    "bytes": 156884,
+    "file": "wiki_billionaires.json",
+    "retrieved_at": "2026-12-22T17:46:53Z",
+    "sha256": "04818cda28a7e45c815192043c3ba095abf6ef09d95d33d169a8338affb2b3d6",
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=The_World%27s_Billionaires&prop=wikitext&format=json&redirects=1"
+  },
+  "wiki_f1_winners": {
+    "bytes": 69402,
+    "file": "wiki_f1_winners.json",
+    "retrieved_at": "2026-12-22T17:46:55Z",
+    "sha256": "5d504c907ffca0496fda5c5f06bb2e234f5eeff4e4c233a66159bffa6bef97aa",
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_Formula_One_Grand_Prix_winners&prop=wikitext&format=json&redirects=1"
+  },
+  "wiki_largest_cities": {
+    "bytes": 76868,
+    "file": "wiki_largest_cities.json",
+    "retrieved_at": "2026-12-22T17:47:03Z",
+    "sha256": "1944d3be552959b6c3bd0ca201f81cc855ca552edaac74208d546447ac3aeea8",
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_largest_cities&prop=wikitext&format=json&redirects=1"
+  },
+  "wiki_slam_men": {
+    "bytes": 108893,
+    "file": "wiki_slam_men.json",
+    "retrieved_at": "2026-12-22T17:46:58Z",
+    "sha256": "972dc5e6aac1971b274d91216fc8515b39c9baebeb1d375f5dee7feb5f593a49",
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_Grand_Slam_men%27s_singles_champions&prop=wikitext&format=json&redirects=1"
+  },
+  "wiki_slam_women": {
+    "bytes": 113058,
+    "file": "wiki_slam_women.json",
+    "retrieved_at": "2026-12-22T17:47:00Z",
+    "sha256": "d6104bf443911118fac97ae3ddd2db863939ad568253b7240d5222d028ad04c7",
+    "url": "https://en.wikipedia.org/w/api.php?action=parse&page=List_of_Grand_Slam_women%27s_singles_champions&prop=wikitext&format=json&redirects=1"
+  }
+}

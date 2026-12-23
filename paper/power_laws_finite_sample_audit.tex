@@ -1,0 +1,268 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=tealaccent,urlcolor=indigoaccent,citecolor=indigoaccent]{hyperref}
+
+\definecolor{masthead}{HTML}{2A343B}
+\definecolor{tealaccent}{HTML}{1A6B6D}
+\definecolor{terraaccent}{HTML}{C0553A}
+\definecolor{indigoaccent}{HTML}{445B7E}
+
+\captionsetup{font=small,labelfont=bf}
+\setstretch{1.12}
+
+\title{\textcolor{masthead}{\textbf{How Often Do Claimed Power Laws Survive Finite-Sample Testing? A Cross-Domain Empirical, Statistical-Power, and Bibliometric Audit}}}
+\author{Sandeep Ramesh Patil}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\textbf{Disclaimer.} Research and methodological benchmarking study only. Statistical classifications evaluate heavy-tail fit under pre-specified parametric families and finite sample sizes; they do not establish underlying generative mechanisms or causal claims.}}
+
+\vspace{0.8em}
+
+\begin{abstract}
+Power-law scaling has been claimed across economics, urban geography, geophysics, scientometrics, sports, culture, and law, yet empirical studies routinely rely on small or censored upper tails, quantized measurements, and ordinary least-squares log--log fits. Using a reproducible, SHA-256-verified corpus of \textbf{55 real-world empirical series} (\textbf{128 sliceable fits} across 10 domains) evaluated with continuous, discrete Hurwitz-zeta, and Virkar--Clauset binned maximum likelihood estimation (MLE), semi-parametric Kolmogorov--Smirnov (KS) bootstrap goodness-of-fit, Vuong log-likelihood ratio (LLR) tests, and nested boundary $\chi^2_1$ likelihood ratio tests, we quantify how often pure power laws survive modern finite-sample scrutiny. After eliminating an IEEE-754 catastrophic-cancellation artifact in discrete upper-tail normal CDF subtraction that had spuriously elevated four series, \textbf{0 of 55 unbinned series} decisively beat the truncated lognormal under Vuong LLR: \textbf{26 (47.3\%)} are \emph{plausible-contested} (consistent with Pareto yet statistically indistinguishable from truncated lognormal, including U.S. top-1,000 cities $R_{\mathrm{norm}}=-0.205, p=0.838$ and Indian cinema playback singers $R_{\mathrm{norm}}=-0.007, p=0.995$), \textbf{8 (14.5\%)} require exponential truncation, \textbf{5 (9.1\%)} favor truncated lognormal tails, and \textbf{16 (29.1\%)} are rejected (including 2/2 biological/rating negative controls: Olympic heights $\hat{\alpha}=37.38$ and Chess.com blitz ratings $\hat{\alpha}=70.61$). Monte Carlo power simulations ($R=120$ draws per cell; Vuong parity $|\Delta R_{\mathrm{norm}}|=3\times10^{-5}$) explain why: a sharp \emph{boundary-nesting asymmetry} allows Vuong LLR to detect true truncated lognormal over Pareto with $\ge 80\%$ power at $n_{\mathrm{tail}}\approx 123$--$145$ (100\% by $n_{\mathrm{tail}}=500$), whereas true Pareto rejects truncated lognormal in only 1.0--2.3\% of draws even at $n_{\mathrm{tail}}=2{,}500$. Consequently, all 26 \emph{plausible-contested} series (median $n_{\mathrm{tail}}=50$) sit inside an underpowered identifiability regime. In ablation experiments, continuous KS falsely rejects Gutenberg--Richter earthquake energies ($p_{\mathrm{KS}}=0.000$) solely because 0.1-magnitude rounding ties 99.22\% of values; exact 0.1-magnitude Virkar--Clauset binning restores $\hat{\alpha}=1.712\pm0.018$ ($b=1.068\pm0.027$, $p_{\mathrm{KS}}=0.268$). Finally, auditing \textbf{204 API-verified scholarly works} (301,683 OpenAlex citations; 1896--2026) reveals that pro-power-law papers receive \textbf{5.15$\times$} more citations than skeptical or nuanced studies, though post-2018 citations have shifted sharply toward nuance and critique (over 90\% of era citations). We conclude with a five-point minimum reporting checklist plus a numerical-stability rule for discrete Vuong implementations.
+\end{abstract}
+
+\noindent\textbf{Keywords:} power law; Pareto distribution; lognormal; Vuong test; finite-sample power; numerical stability; Virkar--Clauset binning; Gutenberg--Richter; scientometrics; reproducibility
+
+\section{Introduction}
+Heavy-tailed distributions appear throughout the natural and social sciences, from Pareto's (1896) analysis of income and Gutenberg and Richter's \citeyearpar{gutenberg1944} earthquake law to Lotka's (1926) scientific productivity, Zipf's (1949) word and city rankings \citep{gabaix1999,newman2005}, and scale-free networks \citep{barabasi1999}. Yet over the past two decades, a rigorous statistical critique initiated by \citet{clauset2009} (hereafter CSN) and extended across complex networks by \citet{broido2019} demonstrated that naive visual linearity on log--log plots systematically over-identifies power laws when competing heavy-tailed families—especially the lognormal, stretched exponential (Weibull), and exponentially truncated power law—provide comparable or superior fits \citep{mitzenmacher2004,newman2005,stumpf2012,malevergne2011}.
+
+Three persistent methodological questions remain under-quantified across diverse \emph{applied} (non-network) domains:
+\begin{enumerate}
+  \item \textbf{Cross-domain survival under uniform criteria:} When identically tested across wealth, corporate balance sheets, insurance claims, urban geometry, hydrology, meteorology, clinical trials, freight corridors, sports trophies, culture, language, and law, what fraction of series survive as pure power laws versus tapered, lognormal, or rejected tails—and do explicit bounded negative controls fail cleanly?
+  \item \textbf{Identifiability asymmetry and implementation artifacts:} When a real-world series is labeled ``plausible but inconclusive,'' how much reflects genuine distributional ambiguity versus (a) finite-sample Vuong asymmetry caused by Pareto sitting on the boundary of the truncated lognormal family, (b) floating-point catastrophic cancellation in discrete normal CDF tail probabilities, (c) measurement quantization (rounding ties), (d) census-style binning \citep{virkar2014}, or (e) top-$k$ ranking truncation?
+  \item \textbf{Citation asymmetry versus empirical survival:} Across the peer-reviewed literature spanning 1896--2026, how strongly does citation volume favor affirmative power-law claims relative to nuanced or skeptical evaluations, and has that balance shifted since CSN (2009) and \citet{broido2019}?
+\end{enumerate}
+
+To address these questions reproducibly, this study executes four controlled experiments over the \texttt{PowerLawAtlas} benchmark: a 55-series (128-fit) SHA-256-hashed empirical corpus coupled with a 204-entry, 100\% OpenAlex/Crossref-verified bibliography.
+
+\section{Empirical Corpus, Negative Controls, and Provenance}
+All empirical series were assembled strictly from open public APIs, cached MediaWiki wikitext snapshots, public regulatory filings, or read-only aggregate numeric extracts (zero personal identifiers, zero copyrighted text). Every input carries a recorded SHA-256 digest and retrieval timestamp in \texttt{provenance.json}, and all computations are deterministic under fixed seeds (corpus build seed 42; study experiments seed 20261222).
+
+Table~\ref{tab:corpus} summarizes the 55 core series across 10 domains (128 total sliceable fits including regional, temporal, league, and era sub-slices). Fifty-three series represent substantive heavy-tail candidates spanning wealth and finance (Forbes billionaires, World Bank Gini, SEC 10-K revenue/assets/net income, and 26,639 French MTPL auto-insurance claims from OpenML \texttt{freMTPL2sev}), geography and land (country land/forest/agricultural area, U.S. top-1,000 cities, GeoNames and UN cities, London STATS19 and NYC motor-vehicle collision counts per H3-r8 cell), countries and freight (population, GDP, GDP per capita, patents, publications, CO$_2$, container ports, air passengers, Olympic country medals, and 111 North American BTS border truck ports), physics and earth systems (USGS $M\ge 4.5$ seismic energy, NASA JPL bolide fireballs, 5,000 observed river flood peaks, CAMELS-IND catchment areas and specific runoff, and IMD 2025 JJAS monsoon cell maxima across 4,954 0.25$^\circ$ grid cells), science and medicine (OpenAlex top-200 cited papers in physics, economics, medicine, and computer science; country publications; ClinicalTrials.gov completed and terminated trial enrollments; and WHO-EML regulatory events across 47 active molecules), sports (F1 career wins, Men's and Women's Grand Slam singles titles including all four majors, MLB HR/hits/RBI, football team wins, and Olympic athlete medals), language and law (\emph{Moby-Dick} word frequencies, language speaker populations, and top-30 cited sections of India's Income-tax Act 1961), and culture (aggregate Indian cinema director, film-vote, composer, and playback-singer counts). Two explicit \textbf{negative controls}—adult Olympic athlete heights ($n=3{,}500$) and Chess.com top-50 blitz Elo ratings ($n=50$)—verify pipeline specificity against biologically and algorithmically bounded distributions.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Summary of the 55-series empirical corpus (128 sliceable fits) by domain and 5-tier CSN/Vuong verdict.}
+\label{tab:corpus}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Domain & $N$ & Strong PL & Contested & Trunc.\ PL & Lognormal & Rejected & Med.\ $\hat{\alpha}$ & Med.\ $n_{\mathrm{tail}}$ \\
+\midrule
+Countries & 10 & 0 & 5 & 3 & 1 & 1 & 1.81 & 51 \\
+Sports$^{\dagger}$ & 10 & 0 & 3 & 0 & 0 & 7 & 6.18 & 38 \\
+Science & 8 & 0 & 7 & 1 & 0 & 0 & 2.62 & 156 \\
+Land & 8 & 0 & 4 & 0 & 1 & 3 & 2.30 & 90 \\
+Physics & 6 & 0 & 1 & 0 & 3 & 2 & 2.00 & 306 \\
+Finance & 4 & 0 & 2 & 1 & 0 & 1 & 2.13 & 106 \\
+Culture & 4 & 0 & 2 & 1 & 0 & 1 & 2.20 & 440 \\
+Wealth & 2 & 0 & 0 & 1 & 0 & 1 & 5.20 & 103 \\
+Language & 2 & 0 & 1 & 1 & 0 & 0 & 1.82 & 371 \\
+Law & 1 & 0 & 1 & 0 & 0 & 0 & 2.81 & 29 \\
+\midrule
+\textbf{All series} & \textbf{55} & \textbf{0} & \textbf{26} & \textbf{8} & \textbf{5} & \textbf{16} & \textbf{---} & \textbf{93} \\
+\textbf{Substantive only} & \textbf{53} & \textbf{0} & \textbf{26} & \textbf{8} & \textbf{5} & \textbf{14} & \textbf{---} & \textbf{---} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright{\scriptsize $^{\dagger}$Includes both explicit negative controls (\texttt{olympic\_athlete\_heights} and \texttt{chess\_blitz\_top}), both classified \emph{rejected-non-power-law}.}
+\end{table}
+
+\section{Statistical and Experimental Methodology}
+
+\subsection{Continuous, Discrete, and Binned MLE with Honest Verdict Tiers}
+For each positive series $\{x_i\}_{i=1}^n$, the pure power-law tail above cutoff $x_{\min}$ is fitted via exact MLE rather than log--log regression \citep{clauset2009}:
+\begin{equation}
+  \hat{\alpha}_{\mathrm{cont}} = 1 + n_{\mathrm{tail}}\left[\sum_{i=1}^{n_{\mathrm{tail}}} \ln\!\left(\frac{x_i}{x_{\min}}\right)\right]^{-1}, \qquad \mathrm{SE}(\hat{\alpha}) = \frac{\hat{\alpha}-1}{\sqrt{n_{\mathrm{tail}}}}.
+\end{equation}
+For integer-valued counts (citations, titles, enrollments, crashes, words, and credits), we maximize the exact discrete Hurwitz-zeta likelihood $\ell(\alpha) = -\alpha \sum \ln x_i - n_{\mathrm{tail}}\ln\zeta(\alpha, x_{\min})$, evaluating $\zeta(\alpha, x_{\min})$ via Euler--Maclaurin summation. For grouped or quantized records with bin edges $[b_0,\dots,b_M]$ (allowing an open-top bracket $b_M=\infty$), we apply \citet{virkar2014} multinomial binned MLE, $\ell_{\mathrm{bin}}(\alpha) = \sum_{j=s}^M c_j \ln[(b_j/b_s)^{1-\alpha} - (b_{j+1}/b_s)^{1-\alpha}]$, computing Fisher-information standard errors at the KS-optimal starting bin $b_s$. The cutoff $x_{\min}$ minimizes the Kolmogorov--Smirnov distance $D$ between empirical and fitted tail CDFs.
+
+Goodness-of-fit is assessed via semi-parametric KS bootstrap ($n_{\mathrm{boot}}=240$ for core series; $n_{\mathrm{boot}}=140$--$250$ for ablations; deterministic subsampling cap 2,500 for $n>2{,}500$ while retaining full-data point estimates). Non-nested rivals—truncated lognormal, exponential, and stretched exponential (Weibull)—are compared using \citet{vuong1989} normalized log-likelihood ratio tests $R_{\mathrm{norm}} = \sum(\ell_{\mathrm{PL}}-\ell_{\mathrm{alt}})/(\sqrt{n_{\mathrm{tail}}}\,\hat{\sigma}_R)$ at two-sided $p<0.10$. The nested exponentially truncated power law $p(x)\propto x^{-\alpha}e^{-\lambda x}$ is evaluated via the one-sided boundary likelihood ratio test $-2(\ell_{\mathrm{PL}}-\ell_{\mathrm{TPL}})\sim \tfrac{1}{2}\delta_0 + \tfrac{1}{2}\chi^2_1$ ($p<0.05$ and deviance gain $>1.92$).
+
+\noindent\textbf{Numerical-stability audit (IEEE-754 catastrophic cancellation).} During internal verification prior to final reporting, we identified and fixed two subtle numerical bugs that practitioners routinely encounter when implementing CSN/Vuong tests from scratch:
+\begin{itemize}
+  \item \emph{Discrete lognormal tail cancellation:} Computing integer-bin probability as $\Phi(z_{\mathrm{hi}})-\Phi(z_{\mathrm{lo}})$ suffers total IEEE-754 cancellation ($1.0-1.0=0.0$) whenever $z_{\mathrm{lo}}>8.3$, which occurs frequently when truncated-lognormal MLE drives $\hat{\mu}\ll 0$ and $\hat{\sigma}\gg 1$ to mimic a Pareto tail. Clamping zero probabilities to $10^{-300}$ produced artificial $R_{\mathrm{norm}}$ values exceeding $+1{,}400$ to $+9{,}500$, spuriously flagging 8 series and falsely promoting 4 series (\texttt{us\_cities\_pop}, \texttt{openalex\_economics}, \texttt{ica\_singer\_credits}, \texttt{ctgov\_terminated\_enrollment}) to \emph{strong-power-law}. Replacing upper-tail subtraction with the survival function $S(z_{\mathrm{lo}})-S(z_{\mathrm{hi}})=\tfrac{1}{2}[\mathrm{erfc}(z_{\mathrm{lo}}/\sqrt{2})-\mathrm{erfc}(z_{\mathrm{hi}}/\sqrt{2})]$ whenever $z_{\mathrm{lo}}>0$ restores exact precision and reduces all four $R_{\mathrm{norm}}$ statistics to $[-0.205, +0.870]$ ($p\in[0.385, 0.995]$).
+  \item \emph{Binned SE loop-variable scoping:} Returning the Fisher-information SE from the KS-optimal bin (rather than the final sparse candidate bin) corrected inflated $M=20$ SE ratios from artificial $17\times$ artifacts to realistic $1.76\times$ values.
+\end{itemize}
+
+Every series receives one mutually exclusive verdict: (1) \emph{strong-power-law} ($p_{\mathrm{KS}}\ge 0.10$, $n_{\mathrm{tail}}\ge 35$, tail fraction $\ge 5\%$, and Vuong prefers Pareto over both exponential and lognormal); (2) \emph{plausible-contested} ($p_{\mathrm{KS}}\ge 0.10$ without decisive preference over lognormal, or $\alpha\le 3.5$ with $n_{\mathrm{tail}}\ge 25$); (3) \emph{truncated-power-law} (nested LRT prefers exponential cutoff); (4) \emph{lognormal-preferred} (Vuong prefers truncated lognormal); or (5) \emph{rejected-non-power-law} ($p_{\mathrm{KS}}<0.05$ without lognormal/truncation rescue, exponential preferred, or $\alpha>4.5$). Moment regimes classify $\alpha\le 2$ (infinite mean), $2<\alpha\le 3$ (infinite variance), and $\alpha>3$ (finite variance).
+
+\subsection{Design of the Four Controlled Experiments}
+\textbf{Experiment 1 (Cross-Domain Audit)} tabulates verdicts, tail sizes, exponents, and moment regimes across all 55 series and 128 slices, verifying specificity on both negative controls. \textbf{Experiment 2 (Monte Carlo Power and Identifiability Map)} simulates $R=120$ draws per cell across $n_{\mathrm{tail}}\in\{30,50,100,200,500,1{,}000,2{,}500\}$ for both true continuous Pareto ($\alpha\in\{1.8,2.2,2.6,3.2\}$) and true truncated lognormal ($\sigma\in\{1.0,1.5,2.0\}$, $\mu=0$, $x_{\min}=1.0$), evaluating Vuong LLR ($p<0.10$ and $p<0.05$) using a vectorized SciPy optimizer cross-checked against our stdlib engine ($|\Delta R_{\mathrm{norm}}|=0.00003$). All 53 substantive series are projected onto the resulting power curves. \textbf{Experiment 3 (Quantization, Binning, and Top-$k$ Ablations)} evaluates (3a) exact 0.1-magnitude energy binning on the full 15,000-event USGS catalog (2022--2026, $M\ge 4.5$) versus continuous $E=10^{1.5M+4.8}$, benchmarked against Aki's direct shifted-exponential Gutenberg--Richter $b$-value; (3b) micro-to-binned degradation across $M\in\{5,8,12,20\}$ open-top log-spaced brackets on six large series (U.S. cities, French MTPL claims, observed flood peaks, NASA fireballs, completed clinical trials, and CAMELS-IND catchment areas); and (3c) top-$k$ censoring ($k\in\{30,50,100,200,500,\mathrm{all}\}$) across five full-tail series. \textbf{Experiment 4 (Bibliometric Asymmetry)} analyzes all 204 OpenAlex/Crossref API-verified references (199 with DOIs, 110 Open Access; 24 unverified candidate seeds were explicitly dropped after failing API checks) by stance (\texttt{foundational}, \texttt{supports}, \texttt{method}, \texttt{nuance}, \texttt{critiques}), publication era ($<2000$, 2000--2008, 2009--2018, 2019--2026), and domain-level pro-PL share versus empirical survival.
+
+\section{Results}
+
+\subsection{Experiment 1: Zero Unbinned Series Decisively Beat Truncated Lognormal}
+Across all 55 unbinned empirical series (Figure~\ref{fig:corpus}), \textbf{0 of 55 (0.0\%)} satisfy every strict criterion for \emph{strong-power-law} once discrete upper-tail cancellation is eliminated. The four prominent heavy-tail candidates that previously triggered spurious $R_{\mathrm{norm}}>1{,}900$ artifacts all move cleanly into \emph{plausible-contested} (Table~\ref{tab:fixed4}): U.S. top-1,000 city populations ($R_{\mathrm{norm}}=-0.205$, $p=0.838$), OpenAlex economics citations ($R_{\mathrm{norm}}=+0.777$, $p=0.437$), Indian cinema playback-singer credits ($R_{\mathrm{norm}}=-0.007$, $p=0.995$), and terminated ClinicalTrials.gov enrollments ($R_{\mathrm{norm}}=+0.870$, $p=0.385$).
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\caption{Exact corrected CSN and discrete Vuong LLR results (vs.\ truncated lognormal) for the four previously cancellation-affected series.}
+\label{tab:fixed4}
+\begin{tabular}{lrrrrrrl}
+\toprule
+Series ID & $n_{\mathrm{total}}$ & $n_{\mathrm{tail}}$ & $\hat{\alpha}\pm\mathrm{SE}$ & $p_{\mathrm{KS}}$ & Vuong $R_{\mathrm{norm}}$ & $p_{\mathrm{Vuong}}$ & Verdict \\
+\midrule
+\texttt{us\_cities\_pop} & 1,000 & 625 & $2.39\pm0.06$ & 0.808 & $-0.205$ & 0.838 & Plausible-contested \\
+\texttt{openalex\_economics} & 200 & 131 & $2.58\pm0.14$ & 0.575 & $+0.777$ & 0.437 & Plausible-contested \\
+\texttt{ica\_singer\_credits} & 1,500 & 448 & $2.08\pm0.05$ & 0.671 & $-0.007$ & 0.995 & Plausible-contested \\
+\texttt{ctgov\_terminated\_enrollment} & 6,995 & 652 & $2.08\pm0.04$ & 0.446 & $+0.870$ & 0.385 & Plausible-contested \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Overall, \textbf{26 series (47.3\%)} fall into \emph{plausible-contested}, \textbf{8 (14.5\%)} exhibit exponential truncation (\emph{truncated-power-law}, including Forbes billionaires $\hat{\alpha}=2.53$, \emph{Moby-Dick} words $\hat{\alpha}=1.91$, BTS border truck ports $\hat{\alpha}=1.46$, and completed clinical trials $\hat{\alpha}=2.03$, $p_{\mathrm{KS}}=0.904$), \textbf{5 (9.1\%)} favor truncated lognormal (\emph{lognormal-preferred}, including river flood peaks $\hat{\alpha}=3.08$, CAMELS-IND catchment areas $\hat{\alpha}=1.58$, and specific runoff $\hat{\alpha}=2.06$), and \textbf{16 (29.1\%)} are rejected outright.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_corpus_verdicts.pdf}
+  \caption{Cross-domain empirical audit of 55 real-world series. (A) Five-tier CSN/Vuong verdict distribution across 10 domains after eliminating discrete lognormal tail cancellation. (B) Fitted tail sample size $n_{\mathrm{tail}}$ versus Pareto exponent $\hat{\alpha}$ (clipped at 9.2 for display), showing moment-regime boundaries ($\alpha=2,3$) and both explicitly rejected negative controls.}
+  \label{fig:corpus}
+\end{figure}
+
+Moment regimes span the full heavy-tail spectrum: \textbf{15} series lie in the infinite-mean regime ($\alpha\le 2$), \textbf{23} in the infinite-variance regime ($2<\alpha\le 3$), and \textbf{17} in the finite-variance regime ($\alpha>3$). Both explicit negative controls are rejected decisively (100\% specificity): Olympic athlete heights yield $\hat{\alpha}=37.38\pm1.49$ ($p_{\mathrm{KS}}=0.000$) and Chess.com top-50 blitz ratings yield $\hat{\alpha}=70.61\pm10.74$. In contrast, sports trophies—where knockout tournaments and global broadcasts convert bounded talent differences into winner-take-all rewards—sit much closer to the heavy-tail boundary: Formula One career wins ($\hat{\alpha}=2.49\pm0.25$, $p_{\mathrm{KS}}=0.446$), Women's Grand Slam singles titles ($n=131$, $\hat{\alpha}=2.82\pm0.33$, $p_{\mathrm{KS}}=0.537$), and Men's Grand Slam singles titles ($n=155$, $\hat{\alpha}=3.23\pm0.44$, $p_{\mathrm{KS}}=0.492$) are all classified \emph{plausible-contested}. Meanwhile, large newly integrated real-world series reject pure power laws decisively: French MTPL auto-insurance claim severity ($n=26{,}639$, $\hat{\alpha}=2.25\pm0.02$, $p_{\mathrm{KS}}=0.050$), IMD Monsoon 2025 cell-max daily rainfall ($n=4{,}954$, $\hat{\alpha}=5.76\pm0.25$), and H3-r8 urban crash counts in London ($\hat{\alpha}=5.10\pm0.38$) and New York City ($\hat{\alpha}=5.36\pm0.41$). Across substantive series, the median $n_{\mathrm{tail}}$ is \textbf{93} overall and just \textbf{50} for \emph{plausible-contested} series; 52.8\% have $n_{\mathrm{tail}}<100$, and 73.6\% have $n_{\mathrm{tail}}<200$.
+
+\subsection{Experiment 2: Boundary-Nesting Asymmetry Explains the 0/55 Outcome}
+Monte Carlo simulations directly explain why \emph{zero} unbinned series decisively defeated truncated lognormal (Figure~\ref{fig:power}, Table~\ref{tab:mcpower}). When the true data-generating process (DGP) is a \textbf{truncated lognormal}, Vuong LLR power ($p<0.10$) rises steeply and crosses the 80\% threshold at remarkably modest sample sizes: $n_{\mathrm{tail}}\approx 141$ ($\sigma=1.0$), $123$ ($\sigma=1.5$), and $145$ ($\sigma=2.0$), reaching \textbf{100.0\%} across all $\sigma$ by $n_{\mathrm{tail}}=500$.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_mc_power_identifiability.pdf}
+  \caption{Monte Carlo Vuong LLR statistical power ($p<0.10$, 120 draws per cell, fixed $x_{\min}=1.0$). (A) When data are truly Pareto, Vuong power against truncated lognormal remains below 5\% even at $n_{\mathrm{tail}}=2{,}500$ due to boundary nesting; empirical $n_{\mathrm{tail}}$ rugs for all 26 \emph{plausible-contested} series are plotted above the curves. (B) When data are truly truncated lognormal, Vuong rejects Pareto with 80\% power at $n_{\mathrm{tail}}\approx 123$--$145$ and 100\% by $n_{\mathrm{tail}}=500$.}
+  \label{fig:power}
+\end{figure}
+
+Conversely, when the true DGP is \textbf{pure Pareto}, Vuong LLR rejects truncated lognormal in only \textbf{1.0--2.3\%} of draws on average across $n_{\mathrm{tail}}=30\text{--}2{,}500$ (never exceeding 5.0\% in any cell), even as MLE exponent RMSE shrinks cleanly tenfold from $0.293$ ($n_{\mathrm{tail}}=30$) to $0.030$ ($n_{\mathrm{tail}}=2{,}500$). This asymmetry arises mathematically because Pareto is a limiting boundary case of the truncated lognormal family ($\mu\to -\infty$, $\sigma\to\infty$ with $-\mu/\sigma^2 = \alpha-1$) \citep{malevergne2011}: a two-parameter truncated lognormal approximates an exact Pareto density arbitrarily closely on finite samples, whereas a one-parameter Pareto cannot capture lognormal curvature once $n_{\mathrm{tail}}\gtrsim 145$. Projecting our 53 substantive series onto this identifiability surface confirms that \textbf{26/26 (100.0\%)} \emph{plausible-contested} series fall below 80\% Pareto-versus-lognormal Vuong power.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Monte Carlo Vuong LLR power ($p<0.10$) and Pareto exponent RMSE ($R=120$ draws/cell; parity $|\Delta R_{\mathrm{norm}}|=3\times 10^{-5}$).}
+\label{tab:mcpower}
+\begin{tabular}{rrrrrrr}
+\toprule
+$n_{\mathrm{tail}}$ & Pareto Mean Power & Pareto Min--Max & $\hat{\alpha}$ RMSE & LN ($\sigma=1.0$) & LN ($\sigma=1.5$) & LN ($\sigma=2.0$) \\
+\midrule
+30 & 0.019 & 0.000--0.050 & 0.293 & 0.250 & 0.150 & 0.250 \\
+50 & 0.017 & 0.000--0.033 & 0.232 & 0.258 & 0.300 & 0.333 \\
+100 & 0.010 & 0.000--0.025 & 0.143 & 0.650 & 0.725 & 0.667 \\
+200 & 0.015 & 0.000--0.042 & 0.099 & 0.950 & 0.975 & 0.917 \\
+500 & 0.013 & 0.008--0.025 & 0.061 & 1.000 & 1.000 & 1.000 \\
+1,000 & 0.017 & 0.000--0.042 & 0.045 & 1.000 & 1.000 & 1.000 \\
+2,500 & 0.023 & 0.008--0.042 & 0.030 & 1.000 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experiment 3: Quantization Rescue, Binning Loss, and Top-$k$ Censoring}
+Continuous KS tests assume zero measurement ties, an assumption catastrophically violated by standard geophysical catalogs (Figure~\ref{fig:ablation}A, Table~\ref{tab:ablation}). In the USGS $M\ge 4.5$ catalog (15,000 earthquakes; only 35 unique 0.1-magnitude values), converting rounded magnitudes via $E=10^{1.5M+4.8}$ yields a \textbf{99.22\% continuous tie rate}. Consequently, continuous CSN computes $D=0.1285$ and \textbf{falsely rejects} the textbook Gutenberg--Richter law ($p_{\mathrm{KS}}=0.000$, $\hat{\alpha}=1.835\pm0.020$, \emph{rejected-non-power-law}). Grouping into exact 0.1-magnitude energy brackets using \citet{virkar2014} binned MLE collapses the KS discrepancy nearly tenfold ($D=0.0159$, $p_{\mathrm{KS}}=0.268$) and recovers \textbf{$\hat{\alpha}=1.712\pm0.018$} ($b=1.068\pm0.027$; open-top $\ge M7.4$ bracket gives $\hat{\alpha}=1.709$, $b=1.063$, $p_{\mathrm{KS}}=0.200$), aligning closely with Gutenberg--Richter theory \citep{gutenberg1944,kagan2002} and Aki's direct shifted-exponential MLE ($b=1.191$, implied $\alpha=1.794$). \emph{Note:} our binned Vuong comparison uses an untruncated method-of-moments lognormal comparator rather than truncated-lognormal MLE, so we interpret the binned result primarily as KS goodness-of-fit recovery rather than a decisive rejection of truncated lognormal.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_binning_truncation_ablation.pdf}
+  \caption{Measurement and sampling ablations. (A) Virkar--Clauset log-binning median $|\Delta\hat{\alpha}|$ and SE ratio across six large series for $M\in\{5,8,12,20\}$ open-top brackets, alongside the USGS 0.1-magnitude quantization recovery callout. (B) Exponent drift ratio $\hat{\alpha}(k)/\hat{\alpha}_{\mathrm{all}}$ under top-$k$ ranking truncation across five full-tail datasets.}
+  \label{fig:ablation}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\caption{USGS 0.1-magnitude quantization recovery (top) and micro-to-binned / top-$k$ ablation summaries (bottom).}
+\label{tab:ablation}
+\begin{tabular}{lrrrrl}
+\toprule
+USGS Earthquake Estimator & $n_{\mathrm{total}}$ & $n_{\mathrm{tail}}$ & $\hat{\alpha}\pm\mathrm{SE}$ & $p_{\mathrm{KS}}$ & Verdict / Recovery \\
+\midrule
+Continuous CSN (99.2\% tied) & 4,000 & 1,760 & $1.835\pm0.020$ & 0.000 & Rejected (non-PL) \\
+Virkar--Clauset 0.1-mag bins & 15,000 & 1,543 & $1.712\pm0.018$ & 0.268 & Recovered ($b=1.068$)$^{\ddagger}$ \\
+Virkar--Clauset open top ($\ge$M7.4) & 15,000 & 1,543 & $1.709\pm0.018$ & 0.200 & Recovered ($b=1.063$)$^{\ddagger}$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{Micro-to-Binned Degradation} (6 large series, open-top log-spaced brackets)} \\
+$M=5$ bins & \multicolumn{2}{r}{Med.\ $|\Delta\hat{\alpha}|=0.131$} & SE ratio $0.65\times$ & \multicolumn{2}{l}{Verdict match: 33.3\%} \\
+$M=8$ bins & \multicolumn{2}{r}{Med.\ $|\Delta\hat{\alpha}|=0.048$} & SE ratio $0.94\times$ & \multicolumn{2}{l}{Verdict match: 33.3\%} \\
+$M=12$ bins & \multicolumn{2}{r}{Med.\ $|\Delta\hat{\alpha}|=0.068$} & SE ratio $1.04\times$ & \multicolumn{2}{l}{Verdict match: 16.7\%} \\
+$M=20$ bins & \multicolumn{2}{r}{Med.\ $|\Delta\hat{\alpha}|=0.066$} & SE ratio $1.76\times$ & \multicolumn{2}{l}{Verdict match: 0.0\%} \\
+\midrule
+\multicolumn{6}{l}{\textbf{Top-$k$ Censoring Sensitivity} (5 full-tail series)} \\
+$k=30$ & \multicolumn{2}{r}{Med.\ $\hat{\alpha}/\hat{\alpha}_{\mathrm{all}}=1.126$} & $|\Delta\hat{\alpha}|=0.282$ & \multicolumn{2}{l}{Match: 60.0\% (0 strong)} \\
+$k=50$ & \multicolumn{2}{r}{Med.\ $\hat{\alpha}/\hat{\alpha}_{\mathrm{all}}=1.066$} & $|\Delta\hat{\alpha}|=0.158$ & \multicolumn{2}{l}{Match: 40.0\% (0 strong)} \\
+$k=100$ & \multicolumn{2}{r}{Med.\ $\hat{\alpha}/\hat{\alpha}_{\mathrm{all}}=0.999$} & $|\Delta\hat{\alpha}|=0.124$ & \multicolumn{2}{l}{Match: 40.0\% (0 strong)} \\
+$k=200$ & \multicolumn{2}{r}{Med.\ $\hat{\alpha}/\hat{\alpha}_{\mathrm{all}}=1.027$} & $|\Delta\hat{\alpha}|=0.165$ & \multicolumn{2}{l}{Match: 40.0\% (0 strong)} \\
+$k=500$ & \multicolumn{2}{r}{Med.\ $\hat{\alpha}/\hat{\alpha}_{\mathrm{all}}=1.003$} & $|\Delta\hat{\alpha}|=0.021$ & \multicolumn{2}{l}{Match: 60.0\% (0 strong)} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\raggedright{\scriptsize $^{\ddagger}$Binned Vuong uses an untruncated method-of-moments lognormal comparator, so the \emph{strong-power-law} flag from the binned wrapper should be read as KS goodness-of-fit recovery rather than a truncated-lognormal rejection.}
+\end{table}
+
+Across six large micro-empirical series, Virkar--Clauset binning preserves point estimates tightly once $M\ge 8$ (median $|\Delta\hat{\alpha}|=0.048$--$0.068$), yet coarse and medium brackets mask exponential cutoffs and lognormal curvature, reducing exact 5-tier verdict concordance from 33.3\% ($M=5,8$) to 0.0\% ($M=20$, where sparser tail cutoffs also raise the SE ratio to $1.76\times$). Under top-$k$ censoring (Figure~\ref{fig:ablation}B), truncating full tails to published ``top-30'' or ``top-50'' rankings systematically inflates $\hat{\alpha}$ (median ratio $+12.6\%$ at $k=30$, $+6.6\%$ at $k=50$; flood peaks drift $+65\%$ at $k=30$) and yields \textbf{zero} \emph{strong-power-law} classifications at every cutoff $k\in\{30,50,100,200,500\}$.
+
+\subsection{Experiment 4: Citation Asymmetry Across 204 API-Verified Papers}
+Auditing the 204 OpenAlex/Crossref-verified references (199 resolved DOIs, 110 Open Access, \textbf{301,683 total citations}; Table~\ref{tab:bib}, Figure~\ref{fig:bib}) exposes a stark historical asymmetry. Although affirmative works (\texttt{foundational} + \texttt{supports}, $n=119$) outnumber skeptical or nuanced works (\texttt{nuance} + \texttt{critiques}, $n=70$) by \textbf{1.70$\times$} in paper count, they accumulate \textbf{217,391 versus 42,200 citations}—a \textbf{5.15$\times$ citation premium}. Foundational classics (median 1,232 citations) and statistical method papers (median 1,262 citations) command disproportionate influence compared with nuance studies (median 184).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_bibliometric_asymmetry.pdf}
+  \caption{Bibliometric claim-versus-evidence audit across 204 OpenAlex/Crossref-verified papers (1896--2026). (A) Citation share by stance across four publication eras, highlighting the post-2018 shift toward nuance and critique. (B) Domain-level comparison of pro-power-law literature share against empirical \emph{strong-power-law} (0.0\% unbinned) and \emph{strong+contested} rates.}
+  \label{fig:bib}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{Distribution of 204 API-verified bibliography entries and 301,683 OpenAlex citations by stance.}
+\label{tab:bib}
+\begin{tabular}{lrrrrrr}
+\toprule
+Stance & Papers & Paper \% & Total Citations & Cite \% & Median & IQR \\
+\midrule
+Foundational & 21 & 10.3 & 96,368 & 31.9 & 1,232 & 134--4,676 \\
+Supports PL & 98 & 48.0 & 121,023 & 40.1 & 442 & 107--1,516 \\
+Statistical Method & 15 & 7.4 & 42,092 & 14.0 & 1,262 & 303--4,365 \\
+Nuance / Alt.\ Tail & 58 & 28.4 & 36,081 & 12.0 & 184 & 57--557 \\
+Critique & 12 & 5.9 & 6,119 & 2.0 & 547 & 107--762 \\
+\midrule
+\textbf{Total} & \textbf{204} & \textbf{100.0} & \textbf{301,683} & \textbf{100.0} & \textbf{---} & \textbf{---} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Crucially, however, this citation gap is strongly \emph{era-dependent} (Figure~\ref{fig:bib}A): the share of papers taking a pro-power-law stance declines monotonically from \textbf{69.6\%} pre-2000 ($n=46$) to \textbf{60.6\%} in 2000--2008 ($n=71$), \textbf{54.4\%} in 2009--2018 ($n=68$), and \textbf{36.8\%} in 2019--2026 ($n=19$), while skeptical/nuanced papers jump from 19.6\% to \textbf{57.9\%} (accounting for over 90\% of citations in the 2019--2026 cohort). At the domain level (Figure~\ref{fig:bib}B), enthusiasm sharply outpaces strict unbinned empirical survival in finance (84.6\% pro-PL papers vs.\ 50.0\% contested, 0.0\% strong), countries (80.0\% vs.\ 50.0\%, 0.0\% strong), and physics (72.1\% vs.\ 16.7\%, 0.0\% strong before earthquake binning), whereas sports displays the opposite discipline norm (16.7\% pro-PL papers vs.\ 79.2\% skeptical/nuanced).
+
+\section{Discussion: A Minimum Reporting Checklist}
+Our four experiments reconcile two seemingly contradictory observations: \emph{popular books overstate pure power laws, yet overly naive KS rejections and numerical shortcuts also mislead}. Strictly speaking, 0 of 55 unbinned real-world series decisively beat truncated lognormal under Vuong LLR (even stronger than \citealt{clauset2009} and \citealt{broido2019}), yet 26 of 55 series remain genuinely consistent with Pareto while sitting inside the boundary-nesting ambiguity zone, and rounded USGS earthquake energies are falsely rejected unless binned properly. To prevent false positives, false rejections, and floating-point artifacts, we recommend five minimum reporting standards plus one implementation guard for empirical heavy-tail studies:
+\begin{enumerate}
+  \item \textbf{Always report $n_{\mathrm{tail}}$ and tail fraction alongside $\hat{\alpha}$:} Treat claims with $n_{\mathrm{tail}}<150$ as structurally underpowered to reject Pareto when data are lognormal, and acknowledge that Vuong rarely rejects truncated lognormal when data are truly Pareto.
+  \item \textbf{Test both non-nested rivals and nested exponential truncation:} Never claim a power law solely because $p_{\mathrm{KS}}\ge 0.10$; pair Vuong LLR tests with the boundary $\chi^2_1$ truncated-PL LRT and respect boundary-nesting asymmetry.
+  \item \textbf{Use upper-tail survival functions in discrete likelihoods:} Compute $\Pr(z_{\mathrm{lo}}<Z<z_{\mathrm{hi}})$ via $S(z_{\mathrm{lo}})-S(z_{\mathrm{hi}})$ when $z_{\mathrm{lo}}>0$ to eliminate catastrophic IEEE-754 cancellation that fabricates massive false $R_{\mathrm{norm}}$ values.
+  \item \textbf{Audit measurement ties before continuous KS testing:} Report exact tie percentages; when rounding creates $>5\%$ tied values (as in 0.1-magnitude seismic catalogs), switch to \citet{virkar2014} binned MLE.
+  \item \textbf{Avoid top-$k$ ranking truncation whenever full tails exist:} Top-30/top-50 snapshots systematically bias $\hat{\alpha}$ upward and collapse statistical power.
+  \item \textbf{Include explicit bounded negative controls:} Verify pipeline specificity against known Gaussian or bounded quantities (e.g., heights, ratings) alongside candidate heavy-tail series.
+\end{enumerate}
+
+\section{Limitations}
+Several limitations bound interpretation. First, our binned wrapper (\texttt{analyze\_binned\_table}) uses an untruncated method-of-moments lognormal comparator and omits nested truncated-PL LRTs, explaining both the USGS binned \emph{strong-power-law} flag and low binned verdict concordance against unbinned fits. Second, Wikipedia-derived lists (billionaires, F1 wins, Grand Slams) reflect cached snapshot tables parsed programmatically with SHA-256 checksums rather than historical tax/earnings microdata. Third, OpenAlex bibliography citation counts naturally favor older works (pre-2000 and 2000--2008 cohorts have longer citation accrual windows), so era-stratified shares are more informative than raw totals; furthermore, 29 OpenAlex-expanded references carry auto-classified tags marked \texttt{curated: false}. Fourth, our corpus covers 10 domains ($N=55$) rather than an exhaustive random sample of scientific datasets, so domain percentages reflect benchmark composition.
+
+\section*{Data and Code Availability}
+All reproducible scripts (the statistical engine, dataset builder, experiment runner, figure generator, and automated tests), verified datasets, cryptographic manifests (\texttt{SHA256SUMS.txt}), the 204-entry API-verified bibliography (JSON, BibTeX, and CSV), and the interactive mineral-editorial explorer are maintained locally in \texttt{PowerLawAtlas} (owner-only archive; public GitHub/Zenodo release pending owner review). External datasets are cited by source API and SHA-256 digest; sibling read-only inputs expose strictly aggregate numeric distributions with zero PII or copyrighted text.
+
+\bibliographystyle{plainnat}
+\bibliography{../data/bibliography}
+
+\end{document}
